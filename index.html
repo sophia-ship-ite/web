@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>뮤지컬 아카이브 (Musical Archive)</title>
+  <!-- Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="/" class="logo" id="nav-logo">
+        <span class="logo-icon">🎭</span>
+        <span class="logo-text">뮤지컬 아카이브</span>
+      </a>
+      <nav class="nav">
+        <a href="/" class="nav-link" id="nav-home">홈</a>
+        <a href="/search" class="nav-link" id="nav-search-link">검색</a>
+        <a href="/musicals/new" class="btn btn-primary btn-sm" id="nav-new-musical">작품 등록</a>
+        <a href="/reviews/new" class="btn btn-outline btn-sm" id="nav-new-review">후기 작성</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+    <div class="container" id="app">
+      <!-- Dynamic pages will be rendered here -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <p>&copy; 2026 뮤지컬 아카이브 (Musical Archive). All rights reserved.</p>
+      <p class="footer-note">회원가입 없이 모든 기능을 자유롭게 이용하실 수 있습니다.</p>
+    </div>
+  </footer>
+
+  <!-- Loading Spinner Overlay -->
+  <div class="loading-overlay" id="loading-spinner" style="display: none;">
+    <div class="spinner-container">
+      <div class="spinner"></div>
+      <p class="spinner-text">불러오는 중...</p>
+    </div>
+  </div>
+
+  <!-- Global Confirmation Modal -->
+  <div class="modal-overlay" id="confirm-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirm-modal-title">확인</h3>
+      </div>
+      <div class="modal-body" id="confirm-modal-body">
+        정말 삭제하시겠습니까?
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="confirm-modal-cancel">취소</button>
+        <button class="btn btn-danger" id="confirm-modal-ok">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Client Router & App Logic -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
